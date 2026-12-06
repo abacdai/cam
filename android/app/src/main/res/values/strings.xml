@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">SnapPick Random</string>
+    <string name="title_activity_main">SnapPick Random</string>
+    <string name="package_name">com.snappick.random</string>
+    <string name="custom_url_scheme">com.snappick.random</string>
+</resources>

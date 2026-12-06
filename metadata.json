@@ -1,0 +1,6 @@
+{
+  "name": "SnapPick Random",
+  "description": "Chụp ảnh hoặc chọn ảnh nhóm, nhận diện người và quay số random hoạt hình 100% offline.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

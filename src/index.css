@@ -12,8 +12,18 @@
     color: #111827;
     font-family: var(--font-body);
     -webkit-tap-highlight-color: transparent;
-    overscroll-behavior-y: contain;
     overflow-x: hidden;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-y: auto;
   }
 }
 

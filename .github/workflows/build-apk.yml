@@ -27,13 +27,12 @@ jobs:
           java-version: '21'
 
       - name: Install Android SDK packages
-        env:
-          ANDROID_SDK_ROOT: ${{ env.ANDROID_HOME }}
         run: |
-          SDKMANAGER="$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
-          test -x "$SDKMANAGER" || SDKMANAGER="$ANDROID_SDK_ROOT/cmdline-tools/16.0/bin/sdkmanager"
-          yes | "$SDKMANAGER" --sdk_root="${ANDROID_SDK_ROOT:-$ANDROID_HOME}" --licenses >/dev/null
-          yes | "$SDKMANAGER" --sdk_root="${ANDROID_SDK_ROOT:-$ANDROID_HOME}" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+          SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
+          SDKMANAGER=$(find "$SDK_ROOT/cmdline-tools" -name sdkmanager -type f 2>/dev/null | head -n 1)
+          test -n "$SDKMANAGER" && chmod +x "$SDKMANAGER"
+          yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --licenses >/dev/null || true
+          yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Install dependencies & verify esbuild binary
         run: |

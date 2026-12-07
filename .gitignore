@@ -1,0 +1,55 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Build outputs
+dist/
+dist-ssr/
+*.local
+
+# Capacitor / Android generated build artifacts
+android/.gradle/
+android/build/
+android/app/build/
+android/captures/
+android/.cxx/
+android/local.properties
+
+# Lưu ý: KHÔNG ignore public/models/ hay android/app/src/main/assets/public/
+# để model offline (.tflite / .json / shard / wasm) luôn được giữ và đồng bộ qua cap:sync.
+
+# Editor & OS files
+.vscode/*
+!.vscode/extensions.json
+!.vscode/tasks.json
+!.vscode/launch.json
+.idea/
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Logs & cache
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.eslintcache
+.cache/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example

@@ -64,7 +64,7 @@ export default function App() {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const [people, setPeople] = useState<DetectedPerson[]>([]);
-  const [minConfidence, setMinConfidence] = useState(0.38);
+  const [minConfidence, setMinConfidence] = useState(0.45);
   const [scanProgress, setScanProgress] = useState<ScanProgress | null>(null);
   const [pickCount, setPickCount] = useState(1);
 

@@ -30,8 +30,8 @@ jobs:
         uses: android-actions/setup-android@v3
 
       - name: Install Android SDK packages
-        run: yes | sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
-
+        run: |
+          yes | sdkmanager --sdk_root="${ANDROID_SDK_ROOT:-$ANDROID_HOME}" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
       - name: Install dependencies & verify esbuild binary
         run: |
           npm install --legacy-peer-deps

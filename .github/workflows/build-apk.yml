@@ -38,9 +38,8 @@ jobs:
             exit 1
           fi
 
-          chmod +x "$SDKMANAGER"
-          yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --licenses >/dev/null
-          "$SDKMANAGER" --sdk_root="$SDK_ROOT" \
+          yes | bash "$SDKMANAGER" --sdk_root="$SDK_ROOT" --licenses >/dev/null
+          bash "$SDKMANAGER" --sdk_root="$SDK_ROOT" \
             "platform-tools" \
             "platforms;android-35" \
             "build-tools;35.0.0"
